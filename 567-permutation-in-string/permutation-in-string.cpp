@@ -1,27 +1,25 @@
 class Solution {
 public:
     bool checkInclusion(string s1, string s2) {
-        if(s1.size()>s2.size()) return false;
-        vector<int> freq1(26,0);
-        vector<int> freq2(26,0);
-
-        for(int i=0;i<s1.size();i++){
-            freq1[s1[i]-'a']++;
-        }
-
-        for(int i=0;i<s1.size();i++){
-            freq2[s2[i]-'a']++;
-        }
-        if(freq1==freq2) return true;
+        int j=0;
         int i=0;
-        for(int j = s1.size();j<s2.size();j++){
-            freq2[s2[j]-'a']++;
-            freq2[s2[i]-'a']--;
-            
-            if(freq1==freq2) return true;
-            i++;
+        int count=s1.size();
+        unordered_map<char, int>mp;
+        for(char c:s1){
+            mp[c]++;
         }
-        
+        while(j<s2.size()){
+            if(mp[s2[j]]>0) count--;
+            mp[s2[j]]--;
+            while(count==0){
+                if(j-i+1==s1.size()) return true;
+                mp[s2[i]]++;
+                if(mp[s2[i]]>0) count++;
+                i++;
+            }
+            
+            j++;
+        }
         return false;
     }
 };
