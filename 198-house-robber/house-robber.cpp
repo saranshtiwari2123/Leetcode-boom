@@ -1,16 +1,22 @@
 class Solution {
 public:
-
-    int helper(vector<int>& nums, int i, vector<int>& dp){
-        if(i>=nums.size()) return 0;
-        if(dp[i]!=-1) return dp[i];
-        int take = nums[i]+helper(nums,i+2, dp);
-        int skip = helper(nums,i+1, dp);
-        return dp[i] = max(take,skip);
+    
+    void helper(vector<int>& nums, int i, vector<int>& dp, int sum){
+        if(i>=nums.size()) return;
+        // if(dp[i]!=-1) return dp[i];
+        sum += nums[i];
+        if(dp[i]<sum) dp[i]=sum;
+        else return;
+        helper(nums,i+2, dp, sum);
+        helper(nums,i+3, dp, sum);
+        return;
     }
     int rob(vector<int>& nums) {
         int n = nums.size();
-        vector<int> dp(n,-1);
-        return helper(nums, 0, dp); 
+        if(n==1) return nums[0];
+        vector<int> dp(nums.size(),-1);
+        helper(nums,0,dp, 0);
+        helper(nums,1,dp, 0);
+        return max(dp[n-1],dp[n-2]);
     }
 };
