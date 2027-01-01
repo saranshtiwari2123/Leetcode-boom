@@ -1,32 +1,28 @@
 class Solution {
 public:
-    int roberry(vector<int>& nums) {
-        int n = nums.size();
-        if(n==1) return nums[0];
-        if(n==2) return max(nums[0],nums[1]);
-        vector<int> dp(n);
-        dp[0] = nums[0];
-        dp[1] = nums[1];
-        dp[2] = nums[2]+dp[0];
-        for(int i=3;i<n;i++){
-            dp[i] = max((dp[i-2]+nums[i]),dp[i-3]+nums[i]);
-        }
-        return max(dp[n-1],dp[n-2]);
+    int solve(int i, int end, vector<int>& nums, vector<int>& dp) {
+        if (i > end) return 0;
+        if (dp[i] != -1) return dp[i];
+
+        int robCurrent = nums[i] + solve(i + 2, end, nums, dp);
+        int skipCurrent = solve(i + 1, end, nums, dp);
+
+        return dp[i] = max(robCurrent, skipCurrent);
     }
-    int rob(vector<int>& num) {
-        int n = num.size();
-        if(n==1) return num[0];
-        if(n==2) return max(num[0],num[1]);
-        vector<int> nums1(n-1);
-        vector<int> nums2(n-1);
-        for(int i=0;i<n-1;i++){
-            nums1[i] = num[i];
-        }
-        for(int i=1;i<n;i++){
-            nums2[i-1] = num[i];
-        }
-        int x = roberry(nums1);
-        int y = roberry(nums2);
-        return max(x,y);
+
+    int rob(vector<int>& nums) {
+        int n = nums.size();
+        if (n == 1) return nums[0];
+
+        vector<int> dp1(n, -1);
+        vector<int> dp2(n, -1);
+
+        // Case 1: Rob from index 0 to n-2 (exclude last house)
+        int skipLast = solve(0, n - 2, nums, dp1);
+
+        // Case 2: Rob from index 1 to n-1 (exclude first house)
+        int skipFirst = solve(1, n - 1, nums, dp2);
+
+        return max(skipLast, skipFirst);
     }
 };
